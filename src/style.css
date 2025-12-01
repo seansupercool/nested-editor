@@ -1,0 +1,190 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  /* place-items: center; */
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* 樹狀結構連接線 - 全域樣式 */
+.p-tree ul,
+.p-tree ul ul {
+  position: relative;
+  list-style: none;
+  padding-left: 24px !important;
+  margin: 0 !important;
+}
+
+.p-tree li {
+  position: relative !important;
+  list-style: none !important;
+}
+
+/* 子節點列表的垂直線 - 使用偽元素而不是 border，這樣可以控制長度 */
+.p-tree ul ul {
+  border-left: none !important;
+  margin-left: 0 !important;
+  padding-left: 24px !important;
+  position: relative;
+}
+
+/* 子節點列表的垂直線 - 預設畫完整長度 */
+.p-tree ul ul::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #6c757d;
+  z-index: 0;
+}
+
+/* 如果是最後一個子節點，垂直線只畫到最後一個節點的中間位置，不往下延伸 */
+.p-tree ul ul:has(> li:last-child)::before {
+  bottom: calc(50% + 0px); /* 只畫到最後一個節點的中間，不往下 */
+}
+
+/* 水平連接線 - 直接在 li 元素上繪製，確保一定能顯示 */
+.p-tree ul ul > li::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #6c757d !important;
+  z-index: 1;
+}
+
+/* 水平連接線 - 備用選擇器，在 div 元素上繪製 */
+.p-tree ul ul > li > div::before,
+.p-tree ul ul > li > *:first-child::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #6c757d !important;
+  z-index: 1;
+}
+
+/* 同級節點之間的垂直連接線 - 只畫到下一節點 */
+.p-tree ul ul > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  bottom: -50%;
+  width: 2px;
+  background-color: #6c757d;
+  z-index: 0;
+}
+
+/* 最後一個子節點完全不畫往下的垂直線 */
+.p-tree ul ul > li:last-child::after {
+  display: none;
+}
+
+/* 根節點的第一層不需要水平連接線 */
+.p-tree > ul > li::before,
+.p-tree > ul > li > div::before,
+.p-tree > ul > li > *:first-child::before {
+  display: none !important;
+}
+
+
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+
+.text-like {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.text-like:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.text-like:hover {
+  border: none !important;
+  box-shadow: none !important;
+}

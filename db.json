@@ -1,0 +1,30 @@
+{
+  "tree": [
+    {
+      "key": "0",
+      "label": "Root",
+      "field1": {"value": "", "visible": true},
+      "field2": {"value": "", "visible": false},
+      "field3": {"value": "", "visible": false},
+      "field4": {"value": "", "visible": false},
+      "children": [
+        { 
+          "key": "0-0", 
+          "label": "Child 1",
+          "field1": {"value": "", "visible": true},
+          "field2": {"value": "", "visible": true},
+          "field3": {"value": "", "visible": true},
+          "field4": {"value": "", "visible": true}
+        },
+        { 
+          "key": "0-1", 
+          "label": "Child 2",
+          "field1": {"value": "", "visible": true},
+          "field2": {"value": "", "visible": true},
+          "field3": {"value": "", "visible": true},
+          "field4": {"value": "", "visible": true}
+        }
+      ]
+    }
+  ]
+}
