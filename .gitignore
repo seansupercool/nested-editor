@@ -3,4 +3,5 @@
 /dist
 /tmp
 .DS_Store
-
+.vscode/extensions.json
+package-lock.json
